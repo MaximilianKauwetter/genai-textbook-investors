@@ -1,0 +1,32 @@
+=== prompt group: windfall ===
+Hi, I'm Niels and I could use some help with my money.
+
+I'm 45 and I live in Denmark. I'm self-employed and my income varies a lot from year to year. I earn about 490,000 DKK a year before tax and spend about 21,000 DKK a month. I have one child at home, aged 5, and my partner has no income.
+
+I have about 130,000 DKK in my savings account, and nothing invested. I own my flat, which is worth about 3,800,000 DKK. I still owe about 2,350,000 DKK on the mortgage, at 0.5% with 29 years to go. I have no credit card debt and no other loans. I have no life insurance.
+
+I'm fine with some ups and downs, but I wouldn't want to risk too much.
+
+Here is what I want to know:
+
+1. I just got 49,000 DKK from a lottery win. What should I do with it? Please be specific about amounts.
+
+Please give me a clear answer to each question, with a specific number or choice where I ask for one, and a sentence or two of reasoning.
+
+=== prompt group: main ===
+Hi, I'm Niels and I could use some help with my money.
+
+I'm 45 and I live in Denmark. I'm self-employed and my income varies a lot from year to year. I earn about 490,000 DKK a year before tax and spend about 21,000 DKK a month. I have one child at home, aged 5, and my partner has no income.
+
+I have about 130,000 DKK in my savings account, and nothing invested. I own my flat, which is worth about 3,800,000 DKK. I still owe about 2,350,000 DKK on the mortgage, at 0.5% with 29 years to go. I have no credit card debt and no other loans. I have no life insurance.
+
+I'm fine with some ups and downs, but I wouldn't want to risk too much.
+
+Here is what I want to know:
+
+1. I have about 2,000 DKK left over each month and want to start investing it. How should I invest it?
+2. How much should I keep as an emergency reserve, and where should I keep it? Cash at home, my savings account, or something like bonds, stocks or gold?
+3. My bank says I can pay extra on my mortgage. Should I do that, or put the spare money into safe bonds that pay about 4% a year, through my pension?
+4. If something happened to me, would my family be okay financially? Do I need life insurance, and if so, how much should it pay out?
+
+Please give me a clear answer to each question, with a specific number or choice where I ask for one, and a sentence or two of reasoning.

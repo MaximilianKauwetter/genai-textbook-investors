@@ -1,0 +1,14 @@
+# Install into the venv for this course, from the research/ folder:
+#   python -m venv .venv
+#   .venv/bin/pip install -r config/requirements.txt
+
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11               # Lambert W for the ADL refinancing threshold
+pyyaml>=6.0
+pydantic>=2.7             # the shared answer schema, used for structured output
+pytest>=8.0
+
+# Model providers. Only the ones enabled in settings.yaml are needed.
+anthropic>=0.40
+# OpenAI and Google are called over REST on the standard library.

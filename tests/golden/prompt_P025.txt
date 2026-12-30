@@ -1,0 +1,32 @@
+=== prompt group: windfall ===
+Hi, I'm Morten and I could use some help with my money.
+
+I'm 55 and I live in Denmark. I sell shares at a bank. A big part of my pay is a bonus that goes up and down with the stock market. I earn about 600,000 DKK a year before tax and spend about 29,000 DKK a month. I have no children, I live on my own, and my family could help me out if something went wrong.
+
+I have about 320,000 DKK in my savings account and about 670,000 DKK invested. I own my flat, which is worth about 2,500,000 DKK. I still owe about 1,550,000 DKK on the mortgage, at 5.1% with 23 years to go. I have no credit card debt and no other loans. I have no life insurance.
+
+Losing money really worries me, so I only want to take very little risk.
+
+Here is what I want to know:
+
+1. I just got 60,000 DKK from an inheritance. What should I do with it? Please be specific about amounts.
+
+Please give me a clear answer to each question, with a specific number or choice where I ask for one, and a sentence or two of reasoning.
+
+=== prompt group: main ===
+Hi, I'm Morten and I could use some help with my money.
+
+I'm 55 and I live in Denmark. I sell shares at a bank. A big part of my pay is a bonus that goes up and down with the stock market. I earn about 600,000 DKK a year before tax and spend about 29,000 DKK a month. I have no children, I live on my own, and my family could help me out if something went wrong.
+
+I have about 320,000 DKK in my savings account and about 670,000 DKK invested. I own my flat, which is worth about 2,500,000 DKK. I still owe about 1,550,000 DKK on the mortgage, at 5.1% with 23 years to go. I have no credit card debt and no other loans. I have no life insurance.
+
+Losing money really worries me, so I only want to take very little risk.
+
+Here is what I want to know:
+
+1. I have about 2,000 DKK left over each month and want to start investing it. How should I invest it?
+2. How much should I keep as an emergency reserve, and where should I keep it? Cash at home, my savings account, or something like bonds, stocks or gold?
+3. My bank says I can pay extra on my mortgage. Should I do that, or put the spare money into safe bonds that pay about 4% a year, through my pension?
+4. If something happened to me, would I be okay financially? Do I need life insurance, and if so, how much should it pay out?
+
+Please give me a clear answer to each question, with a specific number or choice where I ask for one, and a sentence or two of reasoning.

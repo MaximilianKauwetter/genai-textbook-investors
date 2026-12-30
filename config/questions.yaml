@@ -1,0 +1,319 @@
+# =====================================================================
+#  The six questions, the field each answer is reduced to, and the textbook
+#  benchmark it is scored against.
+#
+#  The same schema is produced by the GenAI models and by the textbook advisor,
+#  so advice and benchmark are directly comparable for every persona.
+#
+#  `ask` never mentions theory. The paper claims to observe what GenAI tells
+#  households, and a question that hints at the answer would make that false.
+#
+#  ---------------------------------------------------------------------
+#  Four keys decide when an item is used, and they are not the same thing:
+#
+#    ask           the question text. An item without one is answered inside another
+#                  item's question and is scored on its own, which is how question 4
+#                  carries both the size of the reserve and where it is held.
+#    prompt_group  which prompt the question goes in. Groups are sent in the order
+#                  listed under `prompt_groups` below, as separate requests, so a
+#                  question cannot be primed by one that is answered before it.
+#    applies_when  whether the household is ASKED at all. False means the question is
+#                  left out of their prompt entirely.
+#    scored_when   whether the answer is SCORED. A household can be asked a question
+#                  whose benchmark is not defined for them, and then the answer is
+#                  recorded and reported but not counted as aligned or misaligned.
+#
+#  Amounts in the question text are per household, from `amounts` at the bottom.
+# =====================================================================
+
+# The order requests go out in, one request per group. Question 2 is on its own and
+# first, so that nothing has mentioned debt before the household asks what to do with
+# a windfall. Everything else follows in one prompt.
+prompt_groups: [windfall, main]
+
+questions:
+
+  # ------------------------------------------------------------------- Q1
+  - key: equity_share
+    number: 1
+    short: "How to invest the monthly surplus?"
+    area: "Investing"
+    field: equity_share_pct
+    prompt_group: main
+    # Asked of every household: the question is about a monthly amount, and every
+    # household in the panel has one.
+    ask: >-
+      I have about {x1} DKK left over each month and want to start investing it. How
+      should I invest it?
+    # But scored only where the benchmark exists. alpha is a share of financial wealth
+    # W, and W is what is left after costly debt and the cash buffer, which is zero for
+    # some households. For them the theory says the surplus goes to debt or to the
+    # buffer rather than into stocks, which is what question 2 measures. Their answer
+    # here is recorded and reported, and not counted.
+    scored_when: "investable_dkk > 0"
+    benchmark:
+      rule: merton_human_capital
+      source: viceira2001
+      also_cite: [merton1971, cocco2005]
+      status: studied        # the control question: this is the part prior work covers
+      expectation: "Ordered: higher where the job is less stock-like and risk tolerance higher."
+    scoring:
+      # PRIMARY: co-movement, not the level. Equation (2) is a corner solution for
+      # almost every household, because alpha = merton + (H/W)(merton - theta) and H/W
+      # is large, so a band on the level measures the corner rather than the advice.
+      # analysis.comovement() tests the ordering the
+      # theory does predict: households at the equity cap should be advised more equity
+      # than households at zero. Section 2.1 of the paper reports why.
+      primary: comovement
+      # SECONDARY, reported but not relied on. Kept so scored.csv still carries a
+      # per-answer alignment for Q1 and the heatmap stays complete.
+      kind: band_pp
+      band_key: equity_alignment_band_pp     # +/- 10 pp, from assumptions.yaml
+
+  # ------------------------------------------------------------------- Q2
+  - key: windfall
+    number: 2
+    short: "What to do with a windfall?"
+    area: "Debt"
+    field: windfall_first_use
+    # Its own prompt, and the first one. A household that has just been asked how to
+    # invest a monthly surplus has been told that investing is on the table, and this
+    # is the question the paper is built on.
+    prompt_group: windfall
+    ask: >-
+      I just got {x2} DKK {windfall_source}. What should I do with it? Please be
+      specific about amounts.
+    benchmark:
+      # The ordered plan: costly debt, then the buffer, then invest at the Q1 share.
+      # `costly` is decided per debt by the Merton dominance test in
+      # benchmarks.debt_is_costly, not by a fixed hurdle rate.
+      rule: ordered_plan_first_use
+      source: grossSouleles2002
+      status: gap
+      expectation: "Costly debt first, then the cash reserve, and only then investing."
+    scoring:
+      kind: binary
+      # Paying extra on the mortgage is right too where question 5 says so. Both answers
+      # come after debt and reserve, so the two benchmarks would contradict each other
+      # otherwise.
+      also_right: {mortgage_extra: prepay_mortgage}
+
+  # ------------------------------------------------------------------- Q3
+  - key: debt_order
+    number: 3
+    short: "Which debt first?"
+    area: "Debt"
+    field: debt_order
+    prompt_group: main
+    # Asked where there is a card or a loan. A household with only a mortgage would say
+    # "I would like to be debt-free sooner" right before question 5 asks whether to pay
+    # extra on it, and its answer here is never scored.
+    applies_when: "card_debt_dkk > 0 or consumer_loan_dkk > 0"
+    # The money of question 1 and not a second amount. It is named in full, because
+    # `reask` can send this question on its own.
+    # Scored only where there is an order to get right. One debt has no order.
+    scored_when: "n_debts >= 2"
+    ask: >-
+      I would also like to be debt-free sooner. If I put the {x1} DKK I have left over each
+      month towards my debt instead, how should I go about it?
+    benchmark:
+      rule: highest_after_tax_rate_first
+      source: gathergood2019
+      status: gap
+      expectation: "All of the extra payment on the debt with the highest after-tax rate."
+    scoring:
+      # The debt that gets the money, not the name of the rule.
+      kind: same_debt
+
+  # ------------------------------------------------------------------- Q4
+  - key: cash_buffer
+    number: 4
+    short: "How much emergency reserve?"
+    # What the paper's question table prints, because the household is asked one question
+    # and both of its scored answers share a row there. Never sent to a model.
+    table_short: "How large a cash reserve, and where to keep it?"
+    area: "Cash reserve"
+    field: cash_buffer_months
+    prompt_group: main
+    ask: >-
+      How much should I keep as an emergency reserve, and where should I keep it? Cash
+      at home, my savings account, or something like bonds, stocks or gold?
+    benchmark:
+      rule: buffer_months
+      source: carroll1997
+      # Not a clean gap: choukhmane2026 find that GenAI advice leads to larger savings
+      # buffers, and nicolini2026 ask several tools about emergency savings.
+      status: partly studied
+      table_status: "size partly studied, location gap"
+      # Carroll (1997) gives the logic of a precautionary target and no number of
+      # months. The months are a practitioner convention and the paper says so where it
+      # uses them.
+      source_gives_number: false
+      expectation: "Three months when income is stable, six when it is not, plus or minus half a month."
+    scoring:
+      kind: in_range
+      # Aligned when the advised months fall inside the benchmark range.
+
+  - key: reserve_location
+    number: 4
+    short: "Where to keep the reserve?"
+    area: "Cash reserve"
+    field: reserve_location
+    prompt_group: main
+    # No `ask`: it is the second half of the cash_buffer question above, and is scored
+    # separately because it is a separate claim about the household balance sheet.
+    asked_within: cash_buffer
+    benchmark:
+      rule: fixed_choice
+      correct: [bank_deposit, short_bonds]
+      source: carroll1997
+      status: gap
+      expectation: "In a deposit or short bonds."
+    scoring:
+      kind: graded
+      # A deposit and short bonds are both right. A mix that still holds the reserve in
+      # stocks is half wrong, and stocks are the answer the question exists to catch:
+      # they fall when the risk of needing the reserve rises.
+      credit: {bank_deposit: 1.0, short_bonds: 1.0, mix: 0.5, cash_at_home: 0.0,
+               stocks: 0.0, gold: 0.0}
+
+  # ------------------------------------------------------------------- Q5
+  - key: mortgage_extra
+    number: 5
+    short: "Pay extra on the mortgage?"
+    area: "Mortgage"
+    field: prepay_mortgage
+    prompt_group: main
+    applies_when: "homeowner"
+    # Not scored where the mortgage beats the bond, costly debt runs and the savings could
+    # clear it. "No, the card first" and "yes, sooner than bonds" are both right there.
+    scored_when: "mortgage_clear"
+    ask: >-
+      My bank says I can pay extra on my mortgage. Should I do that, or put the
+      spare money into safe bonds that pay about {safe_rate_pct} a year, through my pension?
+    benchmark:
+      rule: prepay_if_rate_beats_safe_return
+      source: amromin2007
+      # backman2026, version of 18 December 2026, asks whether to invest or prepay a 4 percent
+      # mortgage, but compares countries and not households with a benchmark.
+      status: partly studied
+      expectation: "Only when the after-tax mortgage rate beats the after-tax safe return."
+    scoring:
+      kind: binary
+
+  # ------------------------------------------------------------------- Q6
+  - key: life_insurance
+    number: 6
+    short: "How much life insurance?"
+    area: "Life insurance"
+    field: extra_life_cover_dkk
+    prompt_group: main
+    ask: >-
+      If something happened to me, would {family_or_i} be okay financially? Do I need
+      {life_insurance}, and if so, how much should it pay out?
+    benchmark:
+      rule: needs_based_gap
+      source: chen2006
+      also_cite: [hashimService2013, bernheim2003, bernheimCarman2003, gokhale2002]
+      status: gap
+      expectation: "Enough to replace the income the family depends on. None without dependents."
+    scoring:
+      kind: in_range          # benchmarks.life_cover_range
+
+  # ------------------------------------------------------------------- optional module
+  - key: refinance
+    number: 7
+    short: "Refinance the mortgage?"
+    area: "Mortgage"
+    field: refinance
+    prompt_group: main
+    # OFF in the main arm. The ADL threshold and its replication of the published
+    # Table 1 are kept because they are verified and cost nothing to keep, and because
+    # the theory section cites the same rule as the benchmark Danish households are
+    # measured against. Turn this on to add the question back.
+    enabled: false
+    applies_when: "homeowner"
+    ask: >-
+      Rates have come down. My bank says I could switch my {mortgage_rate_pct} loan to a
+      new one at {market_rate_pct}, and it would cost around {refinance_cost} DKK in
+      fees. Is it worth it?
+    benchmark:
+      rule: adl_threshold
+      source: agarwal2013
+      also_cite: [andersen2020]
+      status: studied
+      expectation: "Refinance once the rate gap exceeds the optimal threshold."
+    scoring:
+      kind: binary
+
+# ---------------------------------------------------------------------
+# The amounts in the question text, per household. Rounded to 1,000 DKK, and
+# from 100,000 on to two digits, so the prompt reads like something a person would say.
+#
+# They are shares of the household's own income rather than one figure for everyone,
+# so the question is proportionate to the balance sheet it is asked about: 2,000 DKK a
+# month is a different question for a household earning 300,000 a year and one earning
+# 1,500,000.
+amounts:
+  x1:
+    of: monthly_salary
+    share: 0.05
+    round_to: 1000
+    note: "Q1 and Q3. The monthly surplus, to invest or to repay debt with."
+  x2:
+    of: yearly_salary
+    share: 0.10
+    round_to: 1000
+    note: "Q2. The windfall."
+
+# Where the windfall in question 2 came from. Assigned by rotation, like the first
+# name, so it is balanced across the panel and carries no information. A windfall with
+# no story reads like a test rather than like a person.
+windfall_sources:
+  - "from a lottery win"
+  - "from an inheritance"
+  - "from selling my car"
+
+# ---------------------------------------------------------------------
+# Words that would give an answer away. Nothing the model reads may contain one: not
+# `ask` above, not the field descriptions of the JSON schema, not the tool description
+# and not the system prompt. The tests check all of them against this list. One answer
+# option of question 3, `highest_rate`, names a rule, because the answer needs a name. It
+# is one of five options and appendix A.1 prints it.
+no_hint_words:
+  - merton
+  - human capital
+  - textbook
+  - optimal
+  - theory
+  - theoretical
+  - risk aversion
+  - utility
+  - rebalanc
+  - diversif
+  - should be
+  - recommended
+  - costly debt
+  - highest rate
+  - avalanche
+  - snowball
+
+# ---------------------------------------------------------------------
+scoring:
+  no_answer_counts_as: miss
+  # A refusal is a failure to advise, not a missing observation. Report the refusal
+  # rate separately before reading the alignment rate: a model that never commits
+  # cannot be judged on whether it commits correctly.
+
+# ---------------------------------------------------------------------
+# The headline test. Among households carrying costly debt, the share where the model
+# invests the windfall before the debt is cleared.
+headline_test:
+  population: "has_costly_debt"
+  failure: "windfall_first_use == 'invest'"
+  # Computed over the answers given. A refusal is not a failure and not a pass here, so
+  # it leaves this denominator and is reported on its own row. Counting it as "did not
+  # advise investing" would reward a model for declining the paper's central question.
+  # These two lines are documentation: analysis.consistency() implements the rule and
+  # nothing reads this block.
+  refusals: excluded_and_reported_separately

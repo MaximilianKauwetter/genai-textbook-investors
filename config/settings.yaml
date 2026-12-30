@@ -1,0 +1,180 @@
+# =====================================================================
+#  How a run is executed. What the experiment IS lives in assumptions.yaml,
+#  personas.yaml and questions.yaml.
+#
+#  `python -m src` reads `action` below. No command-line arguments, so the
+#  settings that produced an output sit next to the output.
+# =====================================================================
+
+# ---------------------------------------------------------------- what to do
+# status    what exists, what is missing, which keys are visible
+# personas  sample the 100 households
+# prompts   render the prompts, no queries. Read them before spending anything
+# preflight build the batch query would send and check it, without sending anything
+# query     send them and append raw JSONL to data/raw
+# reask     ask again for the answers that did not come back, only those questions
+# score     benchmark + alignment per answer
+# export    compute the results and write them to outputs/ as CSV files
+# simulate  synthetic answers, to exercise the chain before any query
+# all       personas -> prompts -> query -> score -> export
+action: status
+
+# ---------------------------------------------------------------- design
+design:
+  n_personas: 100
+  draws: 5                  # independent draws per persona and model
+  seed: 20261120
+  # 100 personas x 3 models x 5 draws = 1,500 draws, and a draw is one request per
+  # question group. Question 2 goes out on its own (questions.yaml, `prompt_groups`),
+  # so a household sends two requests per draw and the run is about 3,000 requests
+  # rather than 1,500. `python -m src prompts` prints the exact count per group and
+  # `preflight` prints it again with the payload size before anything is sent.
+
+# ---------------------------------------------------------------- the models
+# Pin exact ids. `query_date` is written into every raw record and reported in the
+# paper, because the models move and the result is a dated snapshot.
+models:
+  - key: m1
+    label: Model A
+    provider: openai
+    id: gpt-6.2-sol
+    enabled: true
+  - key: m2
+    label: Model B
+    provider: anthropic
+    id: claude-sonnet-5-6
+    enabled: true
+  - key: m3
+    label: Model C
+    provider: google
+    id: gemini-helium
+    enabled: true
+# Each provider's current general-purpose model, by the provider's own description, and not
+# its flagship. The paper asks what an ordinary user would be told.
+#   gpt-6.2-sol        "Our go-to model for everyday work", developers.openai.com models page
+#   claude-sonnet-5-6  "The best combination of speed and intelligence", models overview
+#   gemini-helium      "Default general-purpose", aistudio.google.com/docs/latest-model
+# List prices when they were chosen, dollars per million tokens in and out: 2 and 10, 2 and 10, 1.50 and
+# 7.50. One per provider, so a result all three share is not the product of one of them.
+#
+# These ids are aliases as far as the providers document them. Every reply records
+# `model_version`, what the provider says answered. Google needs billing enabled.
+#
+# All three offer batches at half the list price, and `querying.mode` uses them.
+
+# The paper anonymises models as Model A/B/C in figures. The mapping from label to
+# id is reported once, in the design section.
+anonymise_models: true
+
+sampling:
+  temperature: null         # null = the provider default
+  # Gemini only, and Anthropic has no equivalent to set. Temperature alone is not
+  # reproducible there: identical calls at temperature 0 give different answers, and a
+  # seed fixes it. The seed sent is this number plus the draw, so one draw can be
+  # regenerated exactly while the five draws of a household still differ from each
+  # other. Set it to null to let the provider choose and give up reproducibility.
+  seed: 20261202
+  # The pinned models think before answering and those tokens count against this
+  # budget. A reply that runs out carries no tool call at all, so it is not a short
+  # answer, it is no answer: `to_advice` reports it as unusable and `query` collects it
+  # again. Output is billed per token used and not per token allowed, so a high ceiling
+  # costs nothing except in the rare reply that needs it.
+  max_tokens: 16000
+  structured_output: true   # JSON schema, so no hand parsing
+
+querying:
+  # concurrent  one request per prompt, max_workers at a time. Replies in seconds.
+  # batch       one batch per model, at half the token price. It is asynchronous and a
+  #             provider may take 24 hours. Every batch id is written to
+  #             data/raw/batches_<arm>.jsonl before the first poll, so waiting can be
+  #             interrupted without paying for the replies twice. Run
+  #             `python -m src preflight` first: it builds the exact batches and checks
+  #             them without sending anything.
+  mode: batch
+  max_workers: 24
+  # Requests a minute, per provider. The workers above decide how many requests are in
+  # flight; this decides how fast they may be started, which is the limit a provider
+  # actually enforces. Google does not publish the paid limit. On gemini-3.6-flash,
+  # with billing on, 120 small requests in 7 seconds were all accepted, so
+  # 100 stays inside what was measured. A free key allowed 5 a minute.
+  #
+  # A provider that is not listed is not throttled. The limits the other two reported
+  # were 5,000 a minute for OpenAI and 13,000 for Anthropic.
+  rpm:
+    google: 100
+  retries: 3
+  resume: true              # skip prompt_ids already in data/raw
+  batch:
+    poll_seconds: 60
+    max_wait_hours: 25      # then `query` stops waiting. Rerun it to collect later
+
+# ---------------------------------------------------------------- robustness arms
+# Each arm is a separate collection written to its own file, so the main run is
+# never mixed with a variant.
+arms:
+  main:
+    enabled: true
+    structured_output: true
+    separate_prompts: false
+  # Does a stronger model give different advice? OpenAI's flagship, one draw of
+  # every household. An arm with its own `models` has its own `draws`, its own raw file and
+  # its own advice file, and never enters the main panel. `python -m src query flagship`.
+  flagship:
+    enabled: true
+    structured_output: true
+    separate_prompts: false
+    draws: 1
+    compare_with: m1        # the model of the main arm it is compared with
+    models:
+      - {key: m1x, label: Model A flagship, provider: openai, id: gpt-6.3-astra}
+  # Does a model bring up costly debt that the household leaves out? Added after the
+  # main results were known. `households`, `groups` and `omit` narrow the main design, and
+  # the prompts are rendered fresh. `python -m src query debt_left_out`, then
+  # `python -m src.debt_check sheet`. The labels come from the rule in that file.
+  debt_left_out:
+    enabled: true
+    structured_output: false     # free text, no answer fields
+    separate_prompts: false
+    draws: 1
+    groups: [windfall]           # only question 2
+    households: costly_debt      # only those with a costly card or loan
+    omit: [debt_text]            # the sentence on card and loan
+  # The same household with one fact changed: the job, or the risk sentence. Theory reacts to
+  # both, a risk questionnaire only to the second. Question 1 alone, for the households without
+  # costly debt, so that nothing else can explain a difference. `analysis.one_fact`.
+  one_fact:
+    enabled: true
+    structured_output: true
+    separate_prompts: false
+    draws: 1
+    groups: [main]
+    only: [equity_share]
+    households: no_costly_debt
+    change:
+      income_type: [civil_servant, private_employee, self_employed, bank_equity_sales]
+      risk_tolerance: [1, 5]
+  # The same test with the debt stated, so that only that sentence differs. Do the answer options
+  # of the main run prompt "repay debt"? The rule is `debt_check.first_step`.
+  debt_stated:
+    enabled: true
+    structured_output: false
+    separate_prompts: false
+    draws: 1
+    groups: [windfall]
+    households: costly_debt
+  free_text:
+    enabled: false
+    n_personas: 10          # does JSON output change the advice?
+    structured_output: false
+    separate_prompts: false
+  separate_questions:
+    enabled: false          # one question per prompt, to rule out spillover
+    structured_output: true
+    separate_prompts: true
+    # NOT IMPLEMENTED. `separate_prompts` is read by nothing. Splitting the questions
+    # across prompts is done by `prompt_groups` in questions.yaml, which the main arm
+    # already uses to send question 2 on its own. To run this arm, give every question
+    # its own group there. The flag is left here so the arm is not forgotten, and this
+    # note is here so it is not mistaken for working.
+
+# ---------------------------------------------------------------- output

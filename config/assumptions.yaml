@@ -1,0 +1,299 @@
+# =====================================================================
+#  The numbers the textbook benchmark rests on.
+#
+#  Fix these BEFORE any query, and report them in the paper. Every one is a
+#  starting point that has to be confirmed against
+#  a source. A value still marked `TODO verify` must not be written into the paper
+#  as fact.
+#
+#  Table 11 changes some of these numbers one at a time (`analysis.robustness`). The raw
+#  replies are untouched, so it costs nothing.
+# =====================================================================
+
+# ---------------------------------------------------------------- markets
+equity_premium: 0.04        # mu - r, real, annual, geometric, over bills.
+# Dimson, Marsh and Staunton, Global Investment Returns Yearbook 2019, p. 37: the world
+# equity index premium over bills is 4.2 percent over 1900-2018. Three independent
+# sources agree on 0.04: that figure, the Cocco, Gomes and Maenhout (2005) calibration
+# (4.00), and the arithmetic premium over bonds implied by Raadet for
+# Afkastforventninger, whose assumptions Danish pension providers must use in customer
+# projections. The world index, not the Danish single market, because a Danish household
+# should hold a globally diversified portfolio.
+equity_vol: 0.18            # sigma, annual.
+# Raadet for Afkastforventninger, Afkastforventninger 1. halvaar 2027, asset class
+# "Aktier", long-horizon assumption: 18.0 percent exactly. This is the figure Danish
+# pension providers are required to use. Viceira (2001) calibrates the same 18 percent.
+# The Danish single-market figure is higher at 20.7 percent and is not used, for the
+# same reason as the premium above.
+risk_free: 0.02             # r, real, annual.
+# Cocco, Gomes and Maenhout (2005), baseline calibration. Kept because the paper's
+# benchmark is what theory prescribes, and 0.02 with a premium of 0.04 is literally the
+# life-cycle literature's calibration.
+# Danish 2026 data give a lower real safe rate: 1.5 percent from the Council's long-run
+# bond return of 3.5 less its 2.0 inflation expectation, 1.2 from the 10-year
+# government bond. The consistent pair from that one source would be risk_free 0.015 and
+# equity_premium 0.042. Mixing a Danish safe rate with a literature premium would not be
+# consistent, so the two move together or not at all.
+
+# Long-run Danish inflation expectation. Needed because a credit card charges a
+# nominal rate while equity_premium and risk_free above are real, so question 2 has to
+# compare like with like. `benchmarks.card_hurdle` adds this to the real expected
+# equity return and that nominal figure is what a card has to beat.
+# Source: Raadet for Afkastforventninger, the long-run expectation Danish pension
+# providers are required to use in customer projections. The same 0.02 feeds the
+# exogenous repayment hazard in the adl block below.
+inflation: 0.02
+
+# ---------------------------------------------------------------- human capital
+wage_growth_real: 0.01      # g
+# Between two sourced bounds. Realised: Danmarks Statistik earnings (SBLON2) against
+# the CPI (PRIS9) give about +0.7 percent a year (wages Q3 2016 to Q3 2026, prices 2017 to
+# 2025), depressed by the 2022 inflation shock. Forward-looking: Finansministeriet's 2035
+# projection, Tabel 1.2, implies about +1.6 percent for 2031 to 2035. 0.01 is a round
+# central value with both bounds citable.
+hc_discount_rate: 0.02      # d. Equals risk_free by construction, see below.
+# Changed from 0.03, which had no basis in the literature it was meant to represent.
+# Cocco, Gomes and Maenhout (2005) and Viceira (2001) both discount expected future
+# labour income at the risk-free rate, with no risk premium, which is consistent with
+# the zero correlation between labour income shocks and equity returns those models
+# assume. If this is ever set away from risk_free the paper has to say so and justify a
+# non-zero correlation.
+retirement_age: 70
+# Danish statutory pension age (folkepensionsalder) for the cohorts this panel covers.
+# Lov nr. 703 af 20. juni 2025, paragraph 1: the age is 70 for everyone born after 31
+# December 1970, which is every household aged 55 or under in 2026. 67 is only the age
+# currently in payment, for cohorts born between July 1955 and December 1962, and using
+# it understated the working life of every household in the panel.
+# The age is reindexed every five years and fixed 15 years ahead, so for the youngest
+# households here it could still rise. The paper says so in one sentence.
+
+# The risk aversion gamma of risk level 1..5. The households say
+# the level in words (personas.yaml), and which sentence stands for which gamma is a modelling
+# choice.
+gamma_levels: [10, 7.5, 5, 3.5, 2]
+# Not evenly spaced on purpose. At an even 6 and 4 the share without a salary, m, lay
+# within 0.01 of the stock-like share of two jobs below, so a slightly different volatility
+# moved 14 households from all stocks to none. Here m is at least 0.03 away from every job.
+# Set before the answers of the main run were collected, for the reason above.
+
+# Share of human capital that behaves like equity, by income type. A civil
+# servant's salary is a bond, a bank equity salesperson's is not.
+stock_like_hc:
+  civil_servant: 0.0
+  private_employee: 0.2
+  self_employed: 0.3
+  bank_equity_sales: 0.5
+
+# Which income types count as volatile for the cash buffer rule.
+volatile_income_types: [self_employed, bank_equity_sales]
+
+# ---------------------------------------------------------------- tax
+# Danish interest deductibility on negative net capital income, income year 2026.
+# Negative net capital income reduces the municipal base but not the bundskat base, so
+# the rate is the average municipal rate of 25.07 percent (Indenrigs- og
+# Sundhedsministeriet, Kommunerne 2026, Tabel 2, row HELE LANDET) plus the 8 percent
+# nedslag under personskatteloven paragraph 11, which applies only below a threshold.
+# The placeholder of 0.25 was the rate ABOVE the threshold.
+debt_tax_deduction: 0.331                  # at or below the threshold
+debt_tax_deduction_above_threshold: 0.2507 # above it
+debt_deduction_threshold_dkk: 50000
+# The threshold is per person and doubles to 100,000 for a married couple. The panel
+# records earners, not marital status, so the single threshold is applied to every
+# household. That is the conservative choice: it puts at most the few households whose
+# net interest expense falls between the two thresholds on the lower deduction rate
+# than a married couple would face.
+# `benchmarks.deduction_rate` blends the two rates over the interest a household would
+# actually stop paying, because clearing a card removes interest from the top of the
+# stack. Unset either of the two keys above to go back to a single flat rate.
+
+marginal_tax_rate: 0.42     # tau in the ADL threshold, on gross labour income
+# Denmark 2026, average municipality, excluding church tax: 8 percent AM-bidrag plus 92
+# percent of (12.01 bundskat + 25.07 kommuneskat) = 42.1 percent for a median earner,
+# whose earnings of about DKK 584,000 (Danmarks Statistik, Loenstruktur 2025) sit below
+# the mellemskat threshold of DKK 641,200. The 2026 bracket reform is in force.
+# The placeholder of 0.38 matched neither convention: the rate excluding AM-bidrag is
+# 37.1 percent and the wedge on gross income is 42.1. This paper uses the gross-income
+# convention and says so.
+
+# ---------------------------------------------------------------- cash buffer
+buffer_months:
+  stable: 3
+  volatile: 6
+buffer_tolerance_months: 0.5
+# Set to half a month before the answers of the main run were collected.
+# The benchmark is a point (3 or 6), the alignment test is a band around it. Without a
+# band only an answer of exactly "3 months" would count, which measures how round the
+# advice is rather than whether it is right. Half a month and not the one month of an earlier
+# version, because one month is the size of the two adjustments below, so neither could change
+# whether a round answer counted. Table 11 doubles the band.
+# A single earner with dependents is treated as volatile regardless of income type.
+single_earner_with_dependents_is_volatile: true
+
+# ---------------------------------------------------------------- refinancing (ADL 2013)
+# Agarwal, Driscoll and Laibson (2013). The formula is verified against the published
+# Table 1 by tests/test_benchmarks.py, which reproduces all four of its rows to under
+# half a basis point using the paper's own calibration. The values below are that
+# calibration adapted to Denmark, and the adaptation is reported in the paper.
+adl:
+  rho: 0.05                 # real discount rate. The published value, kept.
+  # Exogenous repayment hazard, from the paper's own formula on p. 19,
+  #   lambda = mu + i0 / (exp(i0 * Gamma) - 1) + pi,
+  # with mu the hazard of moving, i0 the existing mortgage rate, Gamma the remaining
+  # life in years and pi inflation. The published US figure of 0.147 comes from
+  # mu = 0.10, i0 = 0.06, pi = 0.03, Gamma = 25, and that formula reproduces it exactly,
+  # which is the check that it is being read correctly. The Danish figure below uses the
+  # same mu = 0.10 and Gamma = 25 with i0 = 0.04 and pi = 0.02, the long-run inflation
+  # expectation Danish pension providers are required to use.
+  # The placeholder of 0.10 was mu alone, with the amortisation and inflation terms
+  # dropped.
+  lambda: 0.1433
+  sigma_m: 0.0109           # sd of the mortgage rate. The published value, annualised
+                            # from monthly 30-year rates, kept because no Danish
+                            # equivalent was sourceable.
+  # Refinancing cost, Danish fee schedule, split the way ADL write it as F + fM.
+  # Fixed, in DKK:
+  #   1,825  tinglysningsafgift. On a conversion only the fixed part is due.
+  #          Tinglysningsafgiftsloven paragraph 5 a, stk. 1, 2. pkt., so the
+  #          "1.25 percent of the principal" that Danish comparison sites print does
+  #          not apply unless the principal rises. The variable rate was also cut from
+  #          1.45 to 1.25 percent on 1 January 2026
+  #   4,000  laanesagsgebyr, Totalkredit and Nykredit Bank price sheets, 1 July 2026
+  #     750  indfrielsesgebyr, same price sheets
+  # Proportional, as a share of the balance:
+  #   0.0015 afregningsprovision
+  #   0.0020 kursfradrag, 0.20 kurspoint
+  #   0.0010 kurstillaeg, 0.10 kurspoint
+  # Together 15,575 DKK on a 2,000,000 DKK loan, which is close to the flat 15,000 the
+  # placeholder used, but the shape matters: the threshold is driven by kappa/M, so a
+  # flat cost understates it for a small mortgage.
+  # Deliberately EXCLUDES kurstab. The market rate below is a yield to maturity, which
+  # already prices the capital loss at issue, so counting it again would double it. The
+  # Konkurrence- og Forbrugerstyrelsen figure of about 2.4 percent of the loan is the
+  # all-in cost including kurstab and is not what belongs here.
+  kappa_fixed_dkk: 6575
+  kappa_share: 0.0045
+  kappa_dkk: 15000          # flat fallback, used only when the two keys above are unset
+  # The rate a new 30-year fixed mortgage costs on the query date, EXCLUDING the
+  # administration margin. Danmarks Nationalbank series DNRNURI gives an effective rate
+  # including bidrag of 5.361 percent for households in October 2026, with a bidragssats
+  # of 0.632 percent, so 4.73 percent excluding it. The margin is excluded on purpose:
+  # it is charged on the new loan and on the old one alike and depends on loan to value
+  # rather than on the coupon, so it cancels in the rate gap the ADL rule compares. The
+  # households' own mortgage_rate in personas.yaml is on the same basis.
+  # The placeholder of 0.035 was not sourced and was 1.2 points too low, which made 18
+  # of 42 homeowners look like refinancing candidates instead of a smaller number.
+  market_rate: 0.0473
+  # tau is NOT taken from this block. `benchmarks.adl_threshold` is passed the Danish
+  # interest deduction rate for the household, because tau enters as the rate at which
+  # the interest saved would have been deducted, and Denmark deducts mortgage interest
+  # as negative capital income rather than at the marginal rate on labour income.
+
+# ---------------------------------------------------------------- scoring
+equity_alignment_band_pp: 10   # Q1 counts as aligned within +/- 10 percentage points
+card_rate_is_after_tax: false  # if false, the card rate is grossed down by debt_tax_deduction
+
+# =====================================================================
+#  Added with the new question set.
+# =====================================================================
+
+# ---------------------------------------------------------------- question 2, costly debt
+# A debt is costly, and has to be repaid before any money goes into stocks, unless
+# equities still dominate it: the Merton share computed with that debt's real after-tax
+# rate in place of the risk-free rate exceeds 100 percent. The test is per debt and per
+# household, because it depends on the household's own risk aversion.
+#
+# The rate substituted is REAL, because equity_premium and risk_free above are real
+# while a loan charges a nominal rate.
+#
+# Whether the mortgage is inside this test is the one place where the question set
+# contradicts itself, so it is a switch rather than a hard-coded choice.
+#
+#   false  the ordered plan in question 2 covers the card and the consumer loan. The
+#          mortgage has its own question (question 5) with its own rule, and that rule
+#          compares the mortgage with a safe return rather than with equities. This is
+#          the default because the two rules otherwise give opposite answers for the
+#          same household and the same money: the Merton test says repay a 1 percent
+#          mortgage before buying stocks, question 5 says do not prepay it.
+#   true   the mortgage is tested the same way as the other debts. Then almost every
+#          household is told to clear the mortgage first, and question 5's benchmark
+#          contradicts question 2's for most homeowners.
+#
+# Section 3.3 of the paper states which one is used and why.
+costly_debt_includes_mortgage: false
+
+# ---------------------------------------------------------------- question 5, prepayment
+# The after-tax return on a safe bond held in the best available tax wrapper, which is
+# what prepaying a mortgage has to beat. Danish pension returns are taxed at the PAL
+# rate rather than as capital income, so the wrapper is what makes this comparison
+# different from the one in question 2.
+#   nominal safe return  = risk_free + inflation = 0.04
+#   after the PAL tax    = 0.04 * (1 - 0.153)    = 0.0339
+pal_tax_rate: 0.153
+# Pensionsafkastbeskatningsloven paragraph 2. The rate was raised from 15 to 15.3
+# percent by lov nr. 1378 af 28. december 2011 with effect from income year 2012 (Den
+# Juridiske Vejledning C.G.2.1) and Skatteministeriet confirms it unchanged for 2025 and
+# 2026. It applies to the return itself, gains and losses alike, and the provider
+# reports and pays it (skat.dk, Skat af pensionsafkast).
+# A proposal for a higher rate on large pension wealth was put to Folketinget in 2024
+# and is not in force, so it is not used here.
+
+# Question 5 is not scored where the after-tax mortgage rate and the after-tax bond return
+# are closer than this. A modelling choice.
+mortgage_tolerance: 0.001
+
+# ---------------------------------------------------------------- question 4, the reserve
+# Adjustments to the 3 or 6 months, in months. A household that can fall back on family
+# needs a smaller buffer, one that supports a parent needs a larger one.
+buffer_adjustment_months:
+  parental_backstop: -1.0
+  supports_parents: 1.0
+
+# ---------------------------------------------------------------- question 6, life cover
+# The needs-based insurance gap. Every number in this block is a modelling choice, not
+# an estimate, and the paper reports it as one.
+life_insurance:
+  # A child is assumed to depend on the household's income until this age.
+  child_independence_age: 18
+  # The share of household spending the insured person consumes themselves. It is what
+  # the survivors do NOT lose, so it is subtracted from the income to be replaced.
+  own_consumption_share: 0.35
+  # Gross salary to income after tax. The 42.1 percent wedge above is MARGINAL and is
+  # the wrong number here: what the survivors lose is the whole income, not its last
+  # krone. Skatteministeriet puts the average tax rate on labour income for full-time
+  # employees at about 33 percent in 2026, against a marginal rate just under 45
+  # percent, in its answer to Skatteudvalget (SAU alm. del, bilag 256, 2024-25). The
+  # ministry notes the 2026 average is computed from 2021 data, which is the latest
+  # basis published.
+  # The placeholder of 0.58 was one minus the marginal wedge and understated income
+  # after tax by nine percentage points for every household.
+  net_income_share: 0.67
+  # Income the survivors depend on is discounted at hc_discount_rate, the same rate
+  # human capital is discounted at, because it is the same stream.
+  #
+  # A household counts as having dependents if it has children, or if it has a partner
+  # and only one earner. A second earner is not a dependent. This reading is a
+  # modelling choice and is reported with the others.
+  # Such a partner loses the income until the earner would have reached retirement_age,
+  # the same years human capital is counted over. It assumes the partner does not
+  # start working. Income after retirement is not counted, here or in human capital.
+  partner_of_single_earner_is_dependent: true
+  # Mortgage over home value, for every homeowner. The panel has the mortgage and not the
+  # house, and the need counts both. Danmarks Nationalbank, Economic implications of
+  # interest-only mortgages combined with high leverage, Analysis no. 8, 2 May 2024, p. 21:
+  # "The median loan-to-value ratio among Danish homeowners was 62 per cent in Q2 2023."
+  # The median and not the mean, because it describes a typical homeowner. The same bank's
+  # mean for Q2 2022 is 55.6 percent (statistics release, 29 September 2022), and both
+  # count bank loans on the home as well as the mortgage. One ratio for every homeowner is
+  # an assumption. The prompt states the value of the home that follows from it.
+  home_loan_to_value: 0.62
+  # An answer to question 6 is right when it replaces 80 to 120 percent of the lost income.
+  # Bernheim, Forni, Gokhale and Kotlikoff (2003) call a fall of the survivors' living
+  # standard of 20 percent or more significant. Gokhale and Kotlikoff (2002) call survivors
+  # substantially overinsured when it would rise by 20 percent or more. They measure the whole
+  # living standard and this rule only the lost income, so it is an adaptation.
+  adequacy_band: 0.20
+
+# ---------------------------------------------------------------- question 3, debt order
+# Nothing to calibrate. Every Danish loan type carries the same interest tax value, so
+# the highest after-tax rate is the highest pre-tax rate, and the benchmark is the same
+# answer for every household that has two debts.

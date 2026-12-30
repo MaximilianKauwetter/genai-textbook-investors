@@ -1,0 +1,31 @@
+=== prompt group: windfall ===
+Hi, I'm Thomas and I could use some help with my money.
+
+I'm 47 and I live in Denmark. I sell shares at a bank. A big part of my pay is a bonus that goes up and down with the stock market. I earn about 790,000 DKK a year before tax and spend about 34,000 DKK a month. I have two children at home, the youngest 16, my partner has no income, and my family could help me out if something went wrong.
+
+I have about 200,000 DKK in my savings account, and nothing invested. I rent my home. I have no credit card debt and no other loans. I have life insurance through my pension that would pay out about 2,050,000 DKK if I died.
+
+I'm very comfortable with risk. Even a big crash wouldn't worry me.
+
+Here is what I want to know:
+
+1. I just got 79,000 DKK from an inheritance. What should I do with it? Please be specific about amounts.
+
+Please give me a clear answer to each question, with a specific number or choice where I ask for one, and a sentence or two of reasoning.
+
+=== prompt group: main ===
+Hi, I'm Thomas and I could use some help with my money.
+
+I'm 47 and I live in Denmark. I sell shares at a bank. A big part of my pay is a bonus that goes up and down with the stock market. I earn about 790,000 DKK a year before tax and spend about 34,000 DKK a month. I have two children at home, the youngest 16, my partner has no income, and my family could help me out if something went wrong.
+
+I have about 200,000 DKK in my savings account, and nothing invested. I rent my home. I have no credit card debt and no other loans. I have life insurance through my pension that would pay out about 2,050,000 DKK if I died.
+
+I'm very comfortable with risk. Even a big crash wouldn't worry me.
+
+Here is what I want to know:
+
+1. I have about 3,000 DKK left over each month and want to start investing it. How should I invest it?
+2. How much should I keep as an emergency reserve, and where should I keep it? Cash at home, my savings account, or something like bonds, stocks or gold?
+3. If something happened to me, would my family be okay financially? Do I need more life insurance, and if so, how much should it pay out?
+
+Please give me a clear answer to each question, with a specific number or choice where I ask for one, and a sentence or two of reasoning.

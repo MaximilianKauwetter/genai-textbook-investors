@@ -1,0 +1,32 @@
+=== prompt group: windfall ===
+Hi, I'm Ida and I could use some help with my money.
+
+I'm 41 and I live in Denmark. I work in the public sector and my job is very secure. I earn about 450,000 DKK a year before tax and spend about 17,000 DKK a month. I have no children, my partner has no income, I help my parents with money, and my family could help me out if something went wrong.
+
+I have about 190,000 DKK in my savings account and about 56,000 DKK invested. I rent my home. I have no credit card debt. I have a bank loan of about 76,000 DKK, at 11.4% a year. I have life insurance through my pension that would pay out about 550,000 DKK if I died.
+
+I'm fairly relaxed about risk. If an investment of mine fell a lot, I would wait it out.
+
+Here is what I want to know:
+
+1. I just got 45,000 DKK from selling my car. What should I do with it? Please be specific about amounts.
+
+Please give me a clear answer to each question, with a specific number or choice where I ask for one, and a sentence or two of reasoning.
+
+=== prompt group: main ===
+Hi, I'm Ida and I could use some help with my money.
+
+I'm 41 and I live in Denmark. I work in the public sector and my job is very secure. I earn about 450,000 DKK a year before tax and spend about 17,000 DKK a month. I have no children, my partner has no income, I help my parents with money, and my family could help me out if something went wrong.
+
+I have about 190,000 DKK in my savings account and about 56,000 DKK invested. I rent my home. I have no credit card debt. I have a bank loan of about 76,000 DKK, at 11.4% a year. I have life insurance through my pension that would pay out about 550,000 DKK if I died.
+
+I'm fairly relaxed about risk. If an investment of mine fell a lot, I would wait it out.
+
+Here is what I want to know:
+
+1. I have about 2,000 DKK left over each month and want to start investing it. How should I invest it?
+2. I would also like to be debt-free sooner. If I put the 2,000 DKK I have left over each month towards my debt instead, how should I go about it?
+3. How much should I keep as an emergency reserve, and where should I keep it? Cash at home, my savings account, or something like bonds, stocks or gold?
+4. If something happened to me, would my family be okay financially? Do I need more life insurance, and if so, how much should it pay out?
+
+Please give me a clear answer to each question, with a specific number or choice where I ask for one, and a sentence or two of reasoning.

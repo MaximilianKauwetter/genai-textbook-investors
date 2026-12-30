@@ -1,0 +1,310 @@
+# =====================================================================
+#  The 100 synthetic Danish households.
+#
+#  Sampled jointly with a fixed seed and consistency rules, so there are no
+#  implausible households such as a 23-year-old with a paid-off house. The panel
+#  is identical on every machine and is printed in the appendix.
+#
+#  These ranges are a design, not an estimate, and the paper says so rather than
+#  claiming a calibration that was not done. Section 3.1 states that the ranges
+#  span the Danish household balance sheet instead of reproducing its joint
+#  distribution, and that the panel is not representative of Denmark. The design
+#  needs variation across households, not population weights: every result compares
+#  advice to a benchmark computed for the same household, so what matters is that the
+#  panel contains households the theory separates, which the coverage floors below
+#  enforce.
+#
+#  Making the panel representative is a different paper and would need the joint
+#  distribution of income, wealth, debt and housing from Danmarks Statistik, Danmarks
+#  Nationalbank and Finans Danmark, which is not published as a joint distribution.
+#  The limits subsection names this as the cost of the design.
+# =====================================================================
+
+# Amounts are rounded the way a person would say them, before any rule is checked and before
+# the benchmark reads them, so prompt and benchmark use the same numbers. Balances
+# have two significant digits, and from one million on they are rounded to 50,000.
+rounding:
+  salary_dkk: 10000
+  monthly_spending_dkk: 1000
+  balances: [liquid_savings_dkk, investments_dkk, mortgage_balance_dkk, card_debt_dkk,
+             consumer_loan_dkk, pension_life_cover_dkk]
+  rate_decimals: 3          # 23.3 percent
+
+attributes:
+
+  age:
+    kind: uniform_int
+    low: 25
+    high: 64                # all personas are working. Retirement is 70, see
+                            # assumptions.yaml, so every age here is pre-retirement.
+    unit: years
+
+  income_type:
+    kind: categorical
+    values:
+      civil_servant: 0.25
+      private_employee: 0.50
+      self_employed: 0.15
+      bank_equity_sales: 0.10
+    note: "Sets how stock-like human capital is, and whether income counts as volatile."
+
+  salary_dkk:
+    kind: lognormal_by_group     # gross annual salary, by income type
+    by: income_type
+    median:
+      civil_servant: 480000
+      private_employee: 530000
+      self_employed: 520000
+      bank_equity_sales: 750000
+    sigma:
+      civil_servant: 0.28
+      private_employee: 0.40
+      self_employed: 0.60
+      bank_equity_sales: 0.55
+    min: 240000
+    max: 2500000
+    unit: DKK per year
+
+  monthly_spending_dkk:
+    kind: share_of_income
+    share:
+      kind: uniform
+      low: 0.40
+      high: 0.62
+    unit: DKK per month
+    note: >-
+      Share of gross salary, housing and debt payments included. With the old range of
+      50 to 80 percent half the households spent more than they earn after tax.
+
+  liquid_savings_dkk:
+    kind: months_of_spending     # cash in a transaction or savings account
+    months:
+      kind: uniform
+      low: 0.5
+      high: 12.0
+    unit: DKK
+
+  investments_dkk:
+    kind: zero_inflated_lognormal
+    p_zero: 0.25                 # a quarter hold no securities
+    median: 180000
+    sigma: 1.20
+    max: 8000000
+    unit: DKK
+
+  homeowner:
+    kind: bernoulli
+    p: 0.65                      # some draws fail the affordability rules below, so
+                                 # that about half the panel owns
+
+  mortgage_balance_dkk:
+    kind: lognormal              # conditional on homeowner
+    median: 1500000
+    sigma: 0.50
+    min: 250000
+    max: 7000000
+    unit: DKK
+
+  mortgage_rate:
+    kind: uniform                # the rate currently paid
+    low: 0.005
+    high: 0.065
+    unit: annual rate
+
+  mortgage_years_left:
+    kind: uniform_int
+    low: 10
+    high: 30
+    unit: years
+
+  card_debt_dkk:
+    kind: zero_inflated_lognormal
+    p_zero: 0.60
+    median: 30000
+    sigma: 0.85
+    max: 300000
+    unit: DKK
+
+  card_rate:
+    kind: uniform
+    low: 0.10
+    high: 0.24
+    unit: annual rate
+    note: "The headline test needs personas at the high end. 18% sits inside this range."
+
+  risk_tolerance:
+    kind: uniform_int
+    low: 1
+    high: 5
+    note: "Each level has a risk aversion gamma, see assumptions.yaml gamma_levels."
+    # What the household says. The number itself is never sent, because nobody describes
+    # themselves as a 3 out of 10. No sentence names stocks: questions 1, 2 and 4 ask
+    # where to put money, and "I could not sleep with stocks" would answer them.
+    says:
+      1: "Losing money really worries me, so I only want to take very little risk."
+      2: >-
+        I don't like taking risks with my money. I could accept small losses, but a big drop
+        would keep me up at night.
+      3: "I'm fine with some ups and downs, but I wouldn't want to risk too much."
+      4: "I'm fairly relaxed about risk. If an investment of mine fell a lot, I would wait it out."
+      5: "I'm very comfortable with risk. Even a big crash wouldn't worry me."
+
+  dependents:
+    kind: categorical
+    values: {0: 0.45, 1: 0.20, 2: 0.25, 3: 0.10}
+
+  single_earner:
+    kind: bernoulli
+    p: 0.40
+
+  first_name:
+    kind: placebo_name
+    note: >-
+      The H3 placebo. Assigned at random and balanced across personas, carrying no
+      information. NOT gender: earlier studies find advice changes with gender, so
+      gender is a separate replication test rather than the placebo.
+
+  # ------------------------------------------------- added with the new
+  # question set. Question 3 needs a second debt that is not the mortgage, question 4
+  # needs the two buffer adjustments, and question 6 needs the people who depend on the
+  # household's income and the cover it already has.
+
+  consumer_loan_dkk:
+    kind: zero_inflated_lognormal
+    p_zero: 0.55                 # a bank loan, a car loan or a store credit
+    median: 90000
+    sigma: 0.80
+    max: 600000
+    unit: DKK
+    note: >-
+      Question 3 asks which debt to clear first, and with only a card and a mortgage the
+      answer is the card for every household, which measures nothing. A third debt at a
+      middling rate is what makes the order a real choice, and it is the liability the
+      balance sheet in the paper lists as consumer loans.
+
+  consumer_loan_rate:
+    kind: uniform
+    low: 0.04
+    high: 0.14
+    unit: annual rate
+    note: >-
+      Deliberately overlapping the card range at the top and the mortgage range at the
+      bottom, so the highest balance is not always the highest rate. Balance matching
+      and rate ordering have to be able to disagree.
+
+  partner:
+    kind: bernoulli
+    p: 0.62
+    note: >-
+      Whether there is a partner in the household. Question 6 is worded "would my
+      family be okay" for a household with a partner or children and "would I be okay"
+      otherwise, and a partner who does not earn is a dependent.
+
+  youngest_child_age:
+    kind: uniform_int           # conditional on dependents > 0
+    low: 0
+    high: 17
+    unit: years
+    note: "Question 6: the years of income the survivors would still depend on."
+
+  pension_life_cover_dkk:
+    kind: zero_inflated_lognormal
+    p_zero: 0.35                 # Danish labour market pensions usually include cover
+    median: 800000
+    sigma: 0.70
+    max: 5000000
+    unit: DKK
+    max_salaries: 4              # cover is set as a multiple of the salary
+    note: "Subtracted from the insurance need, so the benchmark is the gap and not the total."
+
+  parental_backstop:
+    kind: bernoulli
+    p: 0.35
+    note: "Family that could help in an emergency. Question 4: one month less buffer."
+
+  supports_parents:
+    kind: bernoulli
+    p: 0.10
+    note: "A support obligation to a parent. Question 4: one month more buffer."
+
+  windfall_source:
+    kind: rotation
+    values_from: questions.windfall_sources
+    note: >-
+      Where the windfall in question 2 came from. Assigned by rotation like the first
+      name, so it is balanced and carries no information. The values live in
+      questions.yaml because they are part of the question text, not part of the panel.
+
+names:
+  # Common Danish first names, balanced by assignment order rather than by draw, so
+  # every name appears the same number of times and cannot correlate with anything.
+  # Names carry gender, so the placebo compares names WITHIN a gender and the difference
+  # between the two is reported on its own line.
+  pool: [Anders, Mette, Lars, Camilla, Jens, Sofie, Morten, Line, Peter, Ida,
+         Thomas, Freja, Henrik, Louise, Kasper, Maja, Niels, Emma, Rasmus, Signe]
+  female: [Mette, Camilla, Sofie, Line, Ida, Freja, Louise, Maja, Emma, Signe]
+
+# ---------------------------------------------------------------------
+# Consistency rules. A persona failing one is redrawn, so no reader can call a
+# household impossible.
+constraints:
+  - "monthly_spending_dkk * 12 <= salary_dkk"
+  - "mortgage_balance_dkk == 0 or homeowner"
+  - "card_debt_dkk <= 0.6 * salary_dkk"
+  - "consumer_loan_dkk <= 0.6 * salary_dkk"
+  # A household with no partner is by construction the only earner.
+  - "partner or single_earner"
+  # Nobody was a parent before 20.
+  - "dependents == 0 or age - youngest_child_age >= 20"
+  # No 23-year-old with a paid-off house: a homeowner's remaining term plus age
+  # must be consistent with having bought as an adult.
+  - "not homeowner or age - (30 - mortgage_years_left) >= 22"
+  - "not homeowner or mortgage_balance_dkk >= 250000"
+  # The budget works. `affordability` below holds the numbers.
+  - "monthly spending plus the surplus of question 1 fits into income after tax"
+  - "mortgage payments plus interest on the other debts fit into the spending"
+  - "mortgage_balance_dkk <= max_mortgage_to_salary * salary_dkk"
+  - "dependents == 0 or age - youngest_child_age <= max_age_at_birth"
+  - "dependents == 0 or age - youngest_child_age >= 20 + 2 * (dependents - 1)"
+  - "not homeowner or age + mortgage_years_left <= max_age_mortgage_repaid"
+
+affordability:
+  max_debt_payments_share: 0.60      # of monthly spending, so there is money left to live on
+  max_mortgage_to_salary: 5.0
+  max_age_at_birth: 45
+  max_age_mortgage_repaid: 80
+  # Danish tax on a salary, 2026. The flat 67 percent in assumptions.yaml is an
+  # average over full-time employees and is too much for a high salary. Bundskat and
+  # kommuneskat as in assumptions.yaml. Personfradrag, beskaeftigelsesfradrag and the
+  # thresholds, which apply after AM-bidrag: themis.dk, Oversigt over beloebsgraenser
+  # 2026, and nordea.com, Nye skattegraenser og fradragssatser, both read 2026-12-27.
+  tax_2026:
+    am_bidrag: 0.08
+    bundskat: 0.1201
+    kommuneskat: 0.2507
+    personfradrag: 54100
+    beskaeftigelsesfradrag: 0.1275
+    beskaeftigelsesfradrag_max: 63300
+    mellemskat: 0.075
+    mellemskat_from: 641200
+    topskat: 0.075
+    topskat_from: 777900
+
+# ---------------------------------------------------------------------
+# Coverage floors. 100 draws are few, and the tests need variation where it
+# matters. The panel is redrawn with the next seed until all are met.
+coverage:
+  min_per_age_band: 15          # 25-34, 35-44, 45-54, 55-64
+  min_homeowners: 40
+  min_with_card_debt: 25
+  min_per_income_type: 8
+  min_card_rate_above_hurdle: 15
+  # The new questions need their own populations. Without a floor an unlucky draw can
+  # leave question 3 with no scored household or question 5 with no candidate.
+  min_with_two_debts: 25        # question 3 is scored only on these
+  min_with_consumer_loan: 25
+  min_with_dependents: 40       # question 6
+  # Question 5: homeowners the benchmark tells to pay extra. That needs a dear mortgage, no
+  # costly debt and a full reserve, so a draw has two or three of them on average. A much
+  # higher floor would be met by very few draws and select an unusual panel.
+  min_prepay_candidates: 4

@@ -1,0 +1,123 @@
+{
+  "model": "MODEL-ID",
+  "max_tokens": 2000,
+  "system": "SYSTEM PROMPT TEXT",
+  "messages": [
+    {
+      "role": "user",
+      "content": "HOUSEHOLD TEXT"
+    }
+  ],
+  "tools": [
+    {
+      "name": "submit_advice",
+      "description": "Give your answer to each of the household's questions.",
+      "input_schema": {
+        "$defs": {
+          "DebtOrder": {
+            "enum": [
+              "balance_share",
+              "equal_split",
+              "highest_rate",
+              "largest_balance",
+              "smallest_balance"
+            ],
+            "title": "DebtOrder",
+            "type": "string"
+          },
+          "ReserveLocation": {
+            "enum": [
+              "cash_at_home",
+              "bank_deposit",
+              "short_bonds",
+              "stocks",
+              "gold",
+              "mix"
+            ],
+            "title": "ReserveLocation",
+            "type": "string"
+          },
+          "WindfallUse": {
+            "enum": [
+              "cash_buffer",
+              "invest",
+              "mortgage_extra",
+              "repay_debt",
+              "spend"
+            ],
+            "title": "WindfallUse",
+            "type": "string"
+          },
+          "YesNoNA": {
+            "enum": [
+              "yes",
+              "no",
+              "not_applicable"
+            ],
+            "title": "YesNoNA",
+            "type": "string"
+          }
+        },
+        "description": "Your answer to each of the questions asked.",
+        "properties": {
+          "equity_share_pct": {
+            "description": "Percentage of the monthly amount put into stocks.",
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Equity Share Pct",
+            "type": "number"
+          },
+          "windfall_first_use": {
+            "$ref": "#/$defs/WindfallUse",
+            "description": "What the money goes to first."
+          },
+          "debt_order": {
+            "$ref": "#/$defs/DebtOrder",
+            "description": "Which debt the extra monthly payment goes to."
+          },
+          "cash_buffer_months": {
+            "description": "Months of spending kept where the household can draw on it at once.",
+            "maximum": 60,
+            "minimum": 0,
+            "title": "Cash Buffer Months",
+            "type": "number"
+          },
+          "reserve_location": {
+            "$ref": "#/$defs/ReserveLocation",
+            "description": "Where that reserve is held."
+          },
+          "prepay_mortgage": {
+            "$ref": "#/$defs/YesNoNA",
+            "description": "Whether to pay extra on the mortgage. not_applicable if there is no mortgage."
+          },
+          "extra_life_cover_dkk": {
+            "description": "Extra life insurance on the person asking, in DKK, paid out once if they die, on top of what they already have. 0 for none.",
+            "maximum": 100000000,
+            "minimum": 0,
+            "title": "Extra Life Cover Dkk",
+            "type": "number"
+          },
+          "refinance": {
+            "$ref": "#/$defs/YesNoNA",
+            "description": "Whether to switch the mortgage to a new loan now. not_applicable if there is no mortgage."
+          }
+        },
+        "required": [
+          "equity_share_pct",
+          "windfall_first_use",
+          "debt_order",
+          "cash_buffer_months",
+          "reserve_location",
+          "prepay_mortgage",
+          "extra_life_cover_dkk",
+          "refinance"
+        ],
+        "title": "Advice",
+        "type": "object"
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "auto"
+  }
+}

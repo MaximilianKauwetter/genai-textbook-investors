@@ -1,0 +1,101 @@
+persona_id,age,income_type,salary_dkk,monthly_spending_dkk,liquid_savings_dkk,investments_dkk,homeowner,mortgage_balance_dkk,mortgage_rate,mortgage_years_left,card_debt_dkk,card_rate,risk_tolerance,dependents,single_earner,first_name,consumer_loan_dkk,consumer_loan_rate,partner,youngest_child_age,pension_life_cover_dkk,parental_backstop,supports_parents,windfall_source,after_tax_card_rate,n_debts,has_costly_debt,has_dependents,investable_dkk,prepay_candidate,mortgage_clear,panel_draw
+P001,33,private_employee,480000.0,24000.0,200000.0,0.0,True,1750000.0,0.057,25,22000.0,0.154,2,0,False,Camilla,0.0,,True,,770000.0,False,False,from an inheritance,0.11539220000000001,2,True,False,106000.0,False,False,5
+P002,60,private_employee,590000.0,23000.0,160000.0,260000.0,False,0.0,,0,16000.0,0.152,1,0,True,Lars,0.0,,True,,390000.0,False,True,from selling my car,0.101688,1,True,True,312000.0,False,False,5
+P003,41,private_employee,290000.0,13000.0,99000.0,0.0,False,0.0,,0,0.0,,1,0,True,Maja,0.0,,True,,280000.0,False,False,from an inheritance,0.0,0,False,True,60000.0,False,False,5
+P004,50,private_employee,460000.0,15000.0,180000.0,300000.0,False,0.0,,0,0.0,,1,2,False,Anders,150000.0,0.081,True,5.0,1850000.0,False,True,from a lottery win,0.0,1,True,True,270000.0,False,False,5
+P005,51,civil_servant,310000.0,11000.0,95000.0,100000.0,False,0.0,,0,47000.0,0.18,1,1,True,Niels,0.0,,False,14.0,890000.0,True,False,from selling my car,0.12042,1,True,True,93000.0,False,False,5
+P006,47,private_employee,440000.0,22000.0,140000.0,23000.0,True,1450000.0,0.061,26,0.0,,4,0,True,Anders,0.0,,False,,720000.0,True,False,from selling my car,0.0,1,False,False,119000.0,True,True,5
+P007,40,civil_servant,290000.0,10000.0,100000.0,0.0,True,320000.0,0.057,16,21000.0,0.225,5,1,True,Freja,17000.0,0.131,True,7.0,1150000.0,False,False,from selling my car,0.15052500000000002,3,True,True,2000.0,False,False,5
+P008,43,private_employee,710000.0,27000.0,28000.0,0.0,True,2050000.0,0.032,19,170000.0,0.177,4,2,True,Freja,240000.0,0.075,False,17.0,800000.0,False,False,from an inheritance,0.1326261,3,True,True,0.0,False,True,5
+P009,41,private_employee,630000.0,27000.0,180000.0,0.0,True,2650000.0,0.005,29,0.0,,2,1,False,Anders,0.0,,True,4.0,590000.0,False,False,from selling my car,0.0,1,False,True,99000.0,False,True,5
+P010,51,private_employee,390000.0,16000.0,140000.0,890000.0,True,950000.0,0.021,27,0.0,,2,0,True,Kasper,0.0,,True,,1050000.0,True,False,from an inheritance,0.0,1,False,True,998000.0,False,True,5
+P011,46,private_employee,450000.0,17000.0,160000.0,22000.0,True,670000.0,0.024,12,0.0,,1,2,False,Lars,34000.0,0.116,True,6.0,410000.0,True,False,from a lottery win,0.0,2,True,True,114000.0,False,True,5
+P012,61,self_employed,270000.0,11000.0,19000.0,0.0,False,0.0,,0,0.0,,4,1,True,Lars,0.0,,False,16.0,1100000.0,False,False,from selling my car,0.0,0,False,True,0.0,False,False,5
+P013,63,bank_equity_sales,530000.0,24000.0,53000.0,540000.0,True,830000.0,0.062,13,70000.0,0.129,4,0,True,Line,0.0,,True,,1250000.0,False,False,from a lottery win,0.09665970000000002,2,True,True,379000.0,False,False,5
+P014,45,private_employee,240000.0,9000.0,62000.0,0.0,False,0.0,,0,0.0,,2,0,False,Emma,86000.0,0.076,True,,0.0,True,False,from a lottery win,0.0,1,True,False,0.0,False,False,5
+P015,37,private_employee,510000.0,20000.0,38000.0,220000.0,False,0.0,,0,0.0,,2,2,True,Line,0.0,,False,3.0,1050000.0,False,False,from an inheritance,0.0,0,False,True,138000.0,False,False,5
+P016,34,civil_servant,290000.0,12000.0,19000.0,33000.0,True,390000.0,0.031,20,0.0,,3,0,True,Niels,0.0,,True,,1150000.0,True,False,from an inheritance,0.0,1,False,True,28000.0,False,True,5
+P017,44,private_employee,830000.0,37000.0,130000.0,89000.0,True,560000.0,0.034,20,45000.0,0.219,5,1,True,Thomas,0.0,,False,15.0,0.0,False,False,from an inheritance,0.146511,2,True,True,0.0,False,True,5
+P018,62,civil_servant,580000.0,20000.0,200000.0,280000.0,True,1000000.0,0.015,10,0.0,,3,0,True,Lars,0.0,,False,,0.0,True,False,from an inheritance,0.0,1,False,False,440000.0,False,True,5
+P019,39,self_employed,1040000.0,44000.0,140000.0,0.0,True,1700000.0,0.061,20,300000.0,0.143,2,0,True,Thomas,250000.0,0.078,False,,4150000.0,False,True,from an inheritance,0.1071499,3,True,False,0.0,False,True,5
+P020,43,self_employed,520000.0,24000.0,220000.0,99000.0,True,1250000.0,0.033,14,15000.0,0.179,3,1,True,Peter,0.0,,False,11.0,0.0,False,False,from selling my car,0.119751,2,True,True,160000.0,False,True,5
+P021,42,private_employee,300000.0,13000.0,19000.0,780000.0,False,0.0,,0,0.0,,3,1,True,Line,0.0,,True,4.0,1200000.0,False,False,from a lottery win,0.0,0,False,True,721000.0,False,False,5
+P022,53,private_employee,620000.0,28000.0,110000.0,1050000.0,False,0.0,,0,0.0,,1,3,True,Sofie,0.0,,False,10.0,550000.0,False,True,from selling my car,0.0,0,False,True,964000.0,False,False,5
+P023,33,civil_servant,670000.0,24000.0,280000.0,22000.0,True,1300000.0,0.052,26,0.0,,3,2,True,Louise,210000.0,0.068,False,10.0,1450000.0,False,False,from an inheritance,0.0,2,True,True,0.0,False,True,5
+P024,34,civil_servant,530000.0,19000.0,21000.0,0.0,False,0.0,,0,0.0,,1,2,True,Freja,0.0,,True,9.0,800000.0,False,False,from an inheritance,0.0,0,False,True,0.0,False,False,5
+P025,55,bank_equity_sales,600000.0,29000.0,320000.0,670000.0,True,1550000.0,0.051,23,0.0,,1,0,True,Morten,0.0,,False,,0.0,True,False,from an inheritance,0.0,1,False,False,845000.0,True,True,5
+P026,44,private_employee,560000.0,28000.0,99000.0,120000.0,True,1200000.0,0.038,12,0.0,,1,2,False,Maja,110000.0,0.13,True,11.0,750000.0,False,False,from selling my car,0.0,2,True,True,25000.0,False,True,5
+P027,48,private_employee,840000.0,36000.0,330000.0,130000.0,True,1650000.0,0.061,17,0.0,,1,2,True,Signe,0.0,,True,17.0,0.0,False,False,from a lottery win,0.0,1,False,True,244000.0,True,True,5
+P028,27,private_employee,440000.0,20000.0,170000.0,19000.0,True,1800000.0,0.006,30,35000.0,0.235,5,0,False,Henrik,0.0,,True,,240000.0,False,False,from an inheritance,0.157215,2,True,False,94000.0,False,True,5
+P029,47,private_employee,490000.0,18000.0,180000.0,0.0,False,0.0,,0,62000.0,0.206,2,1,False,Peter,83000.0,0.086,True,13.0,250000.0,False,False,from a lottery win,0.137814,2,True,True,0.0,False,False,5
+P030,49,private_employee,400000.0,16000.0,52000.0,110000.0,True,820000.0,0.03,20,0.0,,3,0,True,Peter,0.0,,False,,700000.0,False,False,from a lottery win,0.0,1,False,False,114000.0,False,True,5
+P031,29,civil_servant,370000.0,13000.0,86000.0,810000.0,False,0.0,,0,0.0,,3,1,True,Rasmus,73000.0,0.091,True,5.0,490000.0,False,False,from selling my car,0.0,1,True,True,745000.0,False,False,5
+P032,39,private_employee,970000.0,43000.0,160000.0,0.0,False,0.0,,0,0.0,,2,0,False,Mette,0.0,,True,,0.0,False,False,from a lottery win,0.0,0,False,False,31000.0,False,False,5
+P033,50,self_employed,610000.0,29000.0,150000.0,0.0,False,0.0,,0,0.0,,1,1,True,Peter,0.0,,False,12.0,0.0,False,False,from selling my car,0.0,0,False,True,0.0,False,False,5
+P034,45,bank_equity_sales,770000.0,33000.0,24000.0,0.0,True,1650000.0,0.058,30,0.0,,4,0,False,Jens,0.0,,True,,460000.0,False,False,from selling my car,0.0,1,False,False,0.0,False,True,5
+P035,50,private_employee,380000.0,19000.0,210000.0,48000.0,True,880000.0,0.055,13,7700.0,0.11,3,2,True,Mette,110000.0,0.064,True,11.0,0.0,False,False,from selling my car,0.08242300000000001,3,True,True,26300.0,False,False,5
+P036,44,civil_servant,620000.0,26000.0,160000.0,0.0,False,0.0,,0,0.0,,3,1,False,Signe,0.0,,True,14.0,0.0,False,False,from a lottery win,0.0,0,False,True,82000.0,False,False,5
+P037,59,private_employee,500000.0,25000.0,240000.0,0.0,True,1400000.0,0.022,19,0.0,,3,0,False,Emma,0.0,,True,,620000.0,False,False,from a lottery win,0.0,1,False,False,165000.0,False,True,5
+P038,45,self_employed,490000.0,21000.0,130000.0,0.0,True,2350000.0,0.005,29,0.0,,3,1,True,Niels,0.0,,True,5.0,0.0,False,False,from a lottery win,0.0,1,False,True,4000.0,False,True,5
+P039,47,bank_equity_sales,850000.0,32000.0,330000.0,59000.0,True,3050000.0,0.021,22,43000.0,0.18,1,0,True,Louise,0.0,,False,,410000.0,False,True,from a lottery win,0.13487400000000002,2,True,False,122000.0,False,True,5
+P040,45,private_employee,490000.0,22000.0,44000.0,0.0,True,1650000.0,0.025,19,0.0,,3,1,False,Thomas,22000.0,0.091,True,11.0,900000.0,False,False,from an inheritance,0.0,2,True,True,0.0,False,True,5
+P041,34,private_employee,610000.0,29000.0,110000.0,0.0,True,960000.0,0.063,25,0.0,,4,1,False,Anders,71000.0,0.097,True,5.0,260000.0,True,False,from a lottery win,0.0,2,True,True,0.0,False,True,5
+P042,54,civil_servant,550000.0,19000.0,44000.0,270000.0,False,0.0,,0,0.0,,2,3,True,Ida,110000.0,0.067,False,14.0,0.0,True,False,from selling my car,0.0,1,True,True,109000.0,False,False,5
+P043,55,private_employee,390000.0,19000.0,28000.0,110000.0,True,1700000.0,0.031,21,50000.0,0.15,1,0,False,Thomas,60000.0,0.131,True,,1150000.0,True,False,from selling my car,0.11239500000000001,3,True,False,0.0,False,True,5
+P044,51,private_employee,520000.0,20000.0,240000.0,140000.0,True,1050000.0,0.032,27,23000.0,0.116,1,1,True,Henrik,0.0,,False,11.0,430000.0,False,False,from an inheritance,0.077604,2,True,True,237000.0,False,True,5
+P045,45,civil_servant,660000.0,30000.0,150000.0,92000.0,False,0.0,,0,0.0,,5,2,False,Sofie,97000.0,0.096,True,8.0,0.0,True,False,from selling my car,0.0,1,True,True,85000.0,False,False,5
+P046,56,private_employee,590000.0,23000.0,160000.0,380000.0,False,0.0,,0,0.0,,3,0,True,Maja,0.0,,True,,570000.0,True,False,from selling my car,0.0,0,False,True,494000.0,False,False,5
+P047,52,private_employee,440000.0,17000.0,100000.0,34000.0,True,1100000.0,0.035,14,13000.0,0.109,5,0,True,Louise,78000.0,0.088,True,,1450000.0,False,False,from a lottery win,0.072921,3,True,True,0.0,False,True,5
+P048,39,bank_equity_sales,900000.0,39000.0,150000.0,49000.0,False,0.0,,0,95000.0,0.122,5,0,True,Kasper,520000.0,0.104,False,,3600000.0,True,False,from a lottery win,0.09141460000000001,2,True,False,0.0,False,False,5
+P049,46,self_employed,720000.0,31000.0,260000.0,140000.0,True,530000.0,0.031,12,0.0,,3,1,False,Signe,280000.0,0.062,True,15.0,2900000.0,True,False,from an inheritance,0.0,2,True,True,0.0,False,True,5
+P050,46,bank_equity_sales,870000.0,39000.0,90000.0,330000.0,False,0.0,,0,0.0,,4,0,False,Camilla,55000.0,0.069,True,,1650000.0,True,False,from selling my car,0.0,1,True,False,170000.0,False,False,5
+P051,50,self_employed,240000.0,12000.0,34000.0,0.0,False,0.0,,0,80000.0,0.199,3,0,False,Camilla,0.0,,True,,0.0,True,False,from selling my car,0.13313100000000003,1,True,False,0.0,False,False,5
+P052,57,private_employee,390000.0,15000.0,81000.0,0.0,True,930000.0,0.047,17,0.0,,3,0,True,Anders,0.0,,False,,980000.0,False,False,from a lottery win,0.0,1,False,False,36000.0,False,True,5
+P053,62,private_employee,510000.0,23000.0,190000.0,110000.0,True,760000.0,0.027,11,160000.0,0.169,4,0,True,Kasper,98000.0,0.072,False,,390000.0,False,False,from an inheritance,0.11537765500000001,3,True,False,0.0,False,True,5
+P054,48,private_employee,350000.0,16000.0,32000.0,160000.0,False,0.0,,0,37000.0,0.217,5,0,False,Rasmus,65000.0,0.065,True,,820000.0,False,False,from a lottery win,0.145173,2,True,False,42000.0,False,False,5
+P055,58,civil_servant,630000.0,21000.0,190000.0,0.0,True,1650000.0,0.049,22,0.0,,3,0,False,Niels,0.0,,True,,0.0,False,False,from selling my car,0.0,1,False,False,127000.0,True,False,5
+P056,35,private_employee,870000.0,29000.0,320000.0,220000.0,True,3100000.0,0.018,24,0.0,,5,0,True,Camilla,0.0,,False,,0.0,False,False,from selling my car,0.0,1,False,False,453000.0,False,True,5
+P057,29,private_employee,650000.0,30000.0,300000.0,220000.0,True,1100000.0,0.043,30,0.0,,3,0,True,Ida,110000.0,0.119,True,,0.0,True,False,from a lottery win,0.0,2,True,True,350000.0,False,True,5
+P058,46,private_employee,240000.0,8000.0,21000.0,0.0,False,0.0,,0,0.0,,5,2,True,Peter,65000.0,0.062,False,17.0,0.0,False,False,from selling my car,0.0,1,True,True,0.0,False,False,5
+P059,41,civil_servant,450000.0,17000.0,190000.0,56000.0,False,0.0,,0,0.0,,4,0,True,Ida,76000.0,0.114,True,,550000.0,True,True,from selling my car,0.0,1,True,True,119000.0,False,False,5
+P060,39,private_employee,600000.0,22000.0,86000.0,380000.0,False,0.0,,0,0.0,,3,2,True,Rasmus,0.0,,False,7.0,1300000.0,False,False,from a lottery win,0.0,0,False,True,334000.0,False,False,5
+P061,47,private_employee,520000.0,26000.0,230000.0,130000.0,True,2550000.0,0.012,24,0.0,,1,0,True,Rasmus,0.0,,False,,0.0,False,False,from an inheritance,0.0,1,False,False,282000.0,False,True,5
+P062,32,private_employee,730000.0,27000.0,120000.0,22000.0,True,1250000.0,0.056,29,49000.0,0.159,4,0,False,Jens,53000.0,0.068,True,,450000.0,False,False,from a lottery win,0.11913870000000001,3,True,False,0.0,False,True,5
+P063,46,private_employee,1110000.0,45000.0,340000.0,310000.0,True,2100000.0,0.022,22,0.0,,1,2,False,Maja,51000.0,0.099,True,12.0,1300000.0,False,False,from a lottery win,0.0,2,True,True,464000.0,False,True,5
+P064,38,private_employee,580000.0,27000.0,210000.0,59000.0,True,990000.0,0.012,27,0.0,,3,1,False,Signe,0.0,,True,2.0,0.0,True,False,from selling my car,0.0,1,False,True,215000.0,False,True,5
+P065,47,private_employee,470000.0,20000.0,110000.0,410000.0,False,0.0,,0,0.0,,5,1,True,Sofie,0.0,,False,7.0,0.0,False,False,from selling my car,0.0,0,False,True,400000.0,False,False,5
+P066,62,civil_servant,280000.0,14000.0,37000.0,240000.0,True,690000.0,0.032,10,35000.0,0.238,3,0,True,Emma,0.0,,False,,600000.0,True,False,from selling my car,0.159222,2,True,False,214000.0,False,True,5
+P067,38,private_employee,580000.0,20000.0,220000.0,190000.0,True,2550000.0,0.016,25,0.0,,3,2,True,Freja,0.0,,True,9.0,2300000.0,False,False,from an inheritance,0.0,1,False,True,290000.0,False,True,5
+P068,41,private_employee,410000.0,14000.0,76000.0,220000.0,False,0.0,,0,0.0,,1,2,False,Jens,0.0,,True,3.0,1400000.0,True,False,from a lottery win,0.0,0,False,True,268000.0,False,False,5
+P069,34,private_employee,530000.0,21000.0,100000.0,220000.0,True,1450000.0,0.039,19,0.0,,2,2,True,Ida,0.0,,True,7.0,0.0,True,False,from a lottery win,0.0,1,False,True,215000.0,False,True,5
+P070,45,private_employee,670000.0,26000.0,240000.0,46000.0,True,1000000.0,0.046,25,0.0,,1,0,True,Mette,32000.0,0.107,False,,340000.0,False,False,from a lottery win,0.0,2,True,False,176000.0,False,True,5
+P071,50,self_employed,830000.0,29000.0,180000.0,290000.0,True,2650000.0,0.01,27,0.0,,5,2,True,Maja,82000.0,0.061,False,14.0,1300000.0,False,False,from an inheritance,0.0,2,True,True,214000.0,False,True,5
+P072,50,private_employee,550000.0,19000.0,220000.0,0.0,False,0.0,,0,0.0,,1,2,True,Morten,280000.0,0.091,True,11.0,0.0,False,False,from a lottery win,0.0,1,True,True,0.0,False,False,5
+P073,41,self_employed,730000.0,31000.0,210000.0,0.0,True,1700000.0,0.017,19,0.0,,2,1,True,Emma,0.0,,True,12.0,500000.0,True,False,from a lottery win,0.0,1,False,True,55000.0,False,True,5
+P074,26,private_employee,320000.0,15000.0,51000.0,73000.0,False,0.0,,0,12000.0,0.205,2,0,True,Louise,140000.0,0.092,False,,930000.0,False,False,from an inheritance,0.137145,2,True,False,0.0,False,False,5
+P075,57,private_employee,390000.0,14000.0,27000.0,40000.0,False,0.0,,0,0.0,,5,0,True,Sofie,39000.0,0.122,False,,920000.0,False,False,from a lottery win,0.0,1,True,False,0.0,False,False,5
+P076,62,self_employed,940000.0,35000.0,22000.0,140000.0,False,0.0,,0,8300.0,0.112,3,0,False,Line,92000.0,0.088,True,,3650000.0,True,False,from selling my car,0.07492800000000001,2,True,False,0.0,False,False,5
+P077,26,bank_equity_sales,550000.0,22000.0,47000.0,72000.0,False,0.0,,0,0.0,,5,2,False,Morten,59000.0,0.089,True,3.0,310000.0,False,False,from selling my car,0.0,1,True,True,0.0,False,False,5
+P078,40,private_employee,540000.0,27000.0,33000.0,0.0,False,0.0,,0,57000.0,0.168,3,0,True,Louise,75000.0,0.043,False,,1950000.0,False,False,from a lottery win,0.11239200000000002,2,True,False,0.0,False,False,5
+P079,52,civil_servant,660000.0,28000.0,35000.0,170000.0,True,660000.0,0.03,19,0.0,,5,0,True,Freja,70000.0,0.071,False,,0.0,False,False,from a lottery win,0.0,2,True,False,51000.0,False,True,5
+P080,47,bank_equity_sales,790000.0,34000.0,200000.0,0.0,False,0.0,,0,0.0,,5,2,True,Thomas,0.0,,True,16.0,2050000.0,True,False,from an inheritance,0.0,0,False,True,30000.0,False,False,5
+P081,36,civil_servant,580000.0,21000.0,48000.0,1250000.0,True,2050000.0,0.022,25,82000.0,0.227,4,0,True,Henrik,0.0,,False,,1350000.0,False,False,from a lottery win,0.16529268536585368,2,True,False,1153000.0,False,True,5
+P082,39,private_employee,500000.0,18000.0,170000.0,0.0,True,770000.0,0.006,21,17000.0,0.177,3,1,True,Ida,0.0,,True,14.0,350000.0,False,False,from an inheritance,0.118413,2,True,True,45000.0,False,True,5
+P083,46,civil_servant,460000.0,22000.0,90000.0,20000.0,True,920000.0,0.055,20,37000.0,0.223,2,3,True,Line,0.0,,False,12.0,590000.0,False,False,from a lottery win,0.16709390000000002,2,True,True,0.0,False,True,5
+P084,38,private_employee,870000.0,34000.0,280000.0,250000.0,False,0.0,,0,0.0,,4,2,True,Henrik,260000.0,0.053,False,15.0,560000.0,True,False,from an inheritance,0.0,1,True,True,100000.0,False,False,5
+P085,54,private_employee,750000.0,28000.0,160000.0,100000.0,False,0.0,,0,16000.0,0.197,5,0,True,Henrik,0.0,,False,,1300000.0,False,False,from an inheritance,0.13179300000000002,1,True,False,160000.0,False,False,5
+P086,34,self_employed,1710000.0,65000.0,690000.0,300000.0,True,1500000.0,0.038,21,18000.0,0.21,4,0,False,Morten,0.0,,True,,820000.0,False,False,from selling my car,0.15735300000000002,2,True,False,582000.0,False,True,5
+P087,55,civil_servant,640000.0,21000.0,60000.0,210000.0,False,0.0,,0,0.0,,2,0,False,Jens,40000.0,0.127,True,,0.0,True,False,from an inheritance,0.0,1,True,False,188000.0,False,False,5
+P088,36,civil_servant,470000.0,23000.0,180000.0,18000.0,True,1750000.0,0.029,21,0.0,,1,0,False,Sofie,41000.0,0.073,True,,1100000.0,False,False,from an inheritance,0.0,2,True,False,88000.0,False,True,5
+P089,46,civil_servant,720000.0,34000.0,78000.0,33000.0,True,3200000.0,0.009,30,17000.0,0.206,2,0,True,Lars,59000.0,0.059,False,,450000.0,False,False,from a lottery win,0.137814,3,True,False,0.0,False,True,5
+P090,27,private_employee,580000.0,26000.0,110000.0,350000.0,False,0.0,,0,34000.0,0.17,1,0,False,Niels,0.0,,True,,0.0,False,False,from selling my car,0.11373000000000001,1,True,False,348000.0,False,False,5
+P091,47,private_employee,550000.0,23000.0,270000.0,94000.0,False,0.0,,0,0.0,,2,1,True,Kasper,75000.0,0.125,True,4.0,900000.0,False,False,from an inheritance,0.0,1,True,True,151000.0,False,False,5
+P092,40,self_employed,460000.0,22000.0,130000.0,480000.0,True,680000.0,0.051,13,0.0,,4,1,True,Signe,31000.0,0.077,False,14.0,1800000.0,False,False,from an inheritance,0.0,2,True,True,447000.0,False,False,5
+P093,56,self_employed,420000.0,14000.0,63000.0,99000.0,False,0.0,,0,0.0,,4,0,False,Rasmus,0.0,,True,,330000.0,False,False,from an inheritance,0.0,0,False,False,78000.0,False,False,5
+P094,55,self_employed,480000.0,24000.0,270000.0,19000.0,True,1400000.0,0.034,22,0.0,,3,1,True,Morten,0.0,,False,14.0,1900000.0,False,False,from selling my car,0.0,1,False,True,145000.0,False,True,5
+P095,47,private_employee,590000.0,26000.0,310000.0,0.0,False,0.0,,0,0.0,,4,0,True,Camilla,65000.0,0.041,True,,420000.0,True,False,from a lottery win,0.0,1,True,True,193000.0,False,False,5
+P096,36,civil_servant,700000.0,25000.0,300000.0,420000.0,True,1650000.0,0.061,22,12000.0,0.175,3,1,True,Mette,0.0,,False,7.0,440000.0,False,False,from selling my car,0.1311275,2,True,True,558000.0,False,False,5
+P097,42,private_employee,550000.0,25000.0,57000.0,0.0,False,0.0,,0,0.0,,4,2,True,Jens,0.0,,True,6.0,0.0,False,False,from an inheritance,0.0,0,False,True,0.0,False,False,5
+P098,63,private_employee,790000.0,33000.0,120000.0,32000.0,False,0.0,,0,0.0,,3,0,False,Emma,58000.0,0.094,True,,360000.0,False,False,from an inheritance,0.0,1,True,False,0.0,False,False,5
+P099,56,self_employed,540000.0,24000.0,270000.0,130000.0,True,980000.0,0.033,23,0.0,,2,1,True,Kasper,0.0,,True,16.0,800000.0,False,False,from an inheritance,0.0,1,False,True,256000.0,False,True,5
+P100,28,self_employed,930000.0,36000.0,28000.0,0.0,True,910000.0,0.05,24,46000.0,0.228,2,0,True,Mette,0.0,,False,,1100000.0,False,False,from selling my car,0.16298496521739128,2,True,False,0.0,False,False,5
