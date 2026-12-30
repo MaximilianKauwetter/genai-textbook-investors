@@ -12,6 +12,7 @@ a computer program. They are not real people.
 
 | Folder | Content |
 |---|---|
+| `genai-textbook-investors.pdf` | The paper |
 | `config/` | The design: assumptions with their sources, households, questions, prompts and models |
 | `src/` | The code. `benchmarks.py` holds the theory, `score.py` compares, `analysis.py` computes the results |
 | `data/raw/` | All 4,154 answers as they came back from the models |
